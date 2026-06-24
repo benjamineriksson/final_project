@@ -1,0 +1,62 @@
+Final hourly Zone 1 ARMA workflow
+
+Resampling: arithmetic mean of six ten-minute observations per hour
+Cleaning: first log difference followed by a stable seasonal AR(7)
+prefilter at lags 24, 48, ..., 168 hours
+Prefilter constant: 0.00000284
+Prefilter coefficients: 0.34889681, 0.13897448, 0.09570648, 0.05566613, 0.05720831, 0.07376567, 0.21760816
+Minimum prefilter root modulus: 1.003566
+
+Stationarity diagnostics:
+  n=8567
+  ADF=-27.325300, p=0
+  KPSS=0.005362, p=0.1
+  ACF[1]=0.140509
+  ACF[24]=0.009259
+  ACF[48]=0.020666
+  ACF[168]=0.025329
+
+Order identification: stationary ACF and PACF both taper, indicating
+a mixed ARMA model. BIC over p,q=0..5 selects ARMA(1,2).
+
+Top BIC candidates:
+ p  q          AIC          BIC
+ 1  2 -41106.27024 -41078.04755
+ 3  1 -41107.68050 -41072.40213
+ 1  3 -41104.67169 -41069.39333
+ 2  2 -41104.59476 -41069.31639
+ 4  1 -41107.11894 -41064.78491
+ 3  2 -41106.90491 -41064.57088
+ 1  4 -41106.32651 -41063.99247
+ 2  3 -41103.64808 -41061.31405
+ 2  1 -41088.91509 -41060.69239
+ 1  5 -41105.53834 -41056.14863
+
+Full-sample ARMA(1,2) parameters:
+  ar.L1: 0.86112208
+  ma.L1: -0.77046712
+  ma.L2: -0.22814814
+  sigma2: 0.00048206
+  AIC=-41106.2702
+  BIC=-41078.0476
+  minimum AR root modulus=1.161276
+  minimum MA root modulus=1.001129
+
+168-hour holdout metrics:
+  ARMA(1,2): RMSE=1221.104, MAE=905.958, MAPE=3.137%
+  Daily naive: RMSE=1694.915, MAE=1148.748, MAPE=4.004%
+  Weekly naive: RMSE=735.896, MAE=559.581, MAPE=1.905%
+
+Residual Ljung-Box tests:
+     lb_stat   lb_pvalue
+12   15.2944   0.0831594
+24   45.9237  0.00130798
+48   84.3537 0.000343688
+168  305.059 2.02553e-10
+
+LIMITATION: ARMA(1,2) is fitted to a verified stationary input and
+captures short-run dependence (12-hour Ljung-Box p > 0.05), but its
+24-, 48-, and 168-hour residual tests reject white noise. The weekly
+naïve benchmark also performs better on this holdout. The fitted model
+is therefore a documented baseline, not a fully adequate final model;
+a multiple-seasonal model is the statistically appropriate next step.
